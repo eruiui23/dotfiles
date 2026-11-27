@@ -224,3 +224,18 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 # Added by Antigravity CLI installer
 export PATH="/home/yucandy16/.local/bin:$PATH"
+
+# Auto-restore herdr-resurrect programs when starting a fresh herdr server
+herdr() {
+  case "${1:-}" in
+    api|plugin|server|--help|-h|--version|-V)
+      command herdr "$@"
+      return $?
+      ;;
+  esac
+
+  if ! command herdr api snapshot >/dev/null 2>&1; then
+    ("$HOME/dotfiles/scripts/herdr-auto-restore.sh" &)
+  fi
+  command herdr "$@"
+}

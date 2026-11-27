@@ -6,6 +6,6 @@
   "notify": {
     "onSave": true,
     "onAutoSave": false,
-    "onRestore": false
+    "onRestore": true
   }
 }
