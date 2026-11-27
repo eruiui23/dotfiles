@@ -33,7 +33,7 @@ title_align center
 #-------------------------------------- i3
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
-focus_follows_mouse no
+# focus_follows_mouse no
 # for_window [urgent="latest"] focus
 # focus_on_window_activation focus
 
@@ -61,7 +61,7 @@ exec_always xrdb -merge ~/.Xresources &
 exec_always --no-startup-id nitrogen --restore &
 # exec_always --no-startup-id feh --bg-fill /home/yucandy16/Pictures/Wallpaper/107194880_p0.jpg
 exec_always --no-startup-id libinput-gestures-setup start &
-exec_always --no-startup-id ~/scripts/reload.sh &
+# exec_always --no-startup-id ~/scripts/reload.sh &
 # exec_always --no-startup-id ~/scripts/focus_flash.py &
 exec_always --no-startup-id ~/scripts/floating-border.py &
 exec_always --no-startup-id ~/scripts/floating_opacity.py &
@@ -101,7 +101,7 @@ exec_always --no-startup-id setxkbmap -option ctrl:nocaps &
 
 # set touchpad biar ga kebalik and pointer speed
 exec --no-startup-id xinput set-prop "SYNA2BA6:00 06CB:CE2D Touchpad" "libinput Natural Scrolling Enabled" 1 &
-exec_always --no-startup-id xinput set-prop "SYNA2BA6:00 06CB:CE2D Touchpad" "libinput Accel Speed" 0.3 &
+exec_always --no-startup-id xinput set-prop "SYNA2BA6:00 06CB:CE2D Touchpad" "libinput Accel Speed" 0.9 &
 
 # set keyboard repeat delay and rate
 exec_always --no-startup-id xset r rate 250 40 &

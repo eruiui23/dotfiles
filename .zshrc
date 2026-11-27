@@ -159,13 +159,13 @@ nvm() { lazy_nvm; nvm "$@"; }
 
 ## TMUX STUFF
 #
-# In your ~/.bashrc / ~/.zshrc:
+# In your ~/.bashrc / ~/.zshrc: INI YG WORK
 # Don't auto-launch tmux if running inside Nemo's embedded terminal
-if [ -z "$TMUX" ] && [[ "$(ps -p $PPID -o comm=)" != "nemo" ]]; then
-    # Your tmux launch command here
-    # tmux new-session -A -s main
-    tmux a
-fi
+# if [ -z "$TMUX" ] && [[ "$(ps -p $PPID -o comm=)" != "nemo" ]]; then
+#     # Your tmux launch command here
+#     # tmux new-session -A -s main
+#     tmux attach -t 0 || tmux new-session -s 0 
+# fi
 
 
 # # Automatically open or attach to tmux
