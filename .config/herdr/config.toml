@@ -102,6 +102,14 @@ pane_outer_borders = false       # Pembatas split ala tmux tanpa frame luar
 pane_gaps = false
 accent = "#2ed1ab"
 prompt_new_tab_name = false
+tab_bar_right_separator = " | "
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "command", command = "nmcli -t -f active,ssid dev wifi | awk -F: '$1==\"yes\"{print $2}'", interval_seconds = 10, timeout_seconds = 2 },
+  { type = "command", command = "TZ=Asia/Tokyo date +'TOK %H:%M'", interval_seconds = 30 },
+  { type = "command", command = "TZ=Asia/Jakarta date +'JAK %H:%M'", interval_seconds = 30 },
+  { type = "hostname" },
+]
 [ui.toast]
 delivery = "system"
 
