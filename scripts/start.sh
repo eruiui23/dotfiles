@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# kitty --hold /home/yucandy16/.local/bin/sakurafetch --fetch --theme nara &
-# kitty tmux new-session "/home/yucandy16/.local/bin/sakurafetch --fetch --theme nara; exec \$SHELL" &
-kitty tmux new-session \; run-shell ~/.tmux/plugins/tmux-resurrect/scripts/restore.sh &
+# kitty tmux new-session \; run-shell ~/.tmux/plugins/tmux-resurrect/scripts/restore.sh &
+kitty herdr &
+~/dotfiles/scripts/herdr-auto-restore.sh &
 
 sleep 3
 # ~/.config/i3/anti-steal-focus.py &

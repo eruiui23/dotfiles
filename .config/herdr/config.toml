@@ -16,7 +16,15 @@ kitty_graphics = true       # Aktifkan rendering gambar Kitty (buat Yazi, dll.)
 
 [keys]
 prefix = "ctrl+s"
-
+goto = "prefix+g"
+settings = "prefix+comma"
+navigate_workspace_up = "k"
+navigate_workspace_down = "j"
+navigate_pane_up = "up"
+navigate_pane_down = "down"
+copy_mode = "prefix+v"
+workspace_picker = "prefix+s"
+# ... your other keybindings ...
 # --- Reload Config ---
 reload_config = "prefix+r"
 resize_mode = "prefix+shift+r"   # Dipindah biar nggak bentrok sama prefix+r
@@ -28,29 +36,40 @@ focus_pane_up = "prefix+k"
 focus_pane_right = "prefix+l"
 
 # --- Resize Pane Tanpa Prefix (Alt + h/j/k/l) ---
-resize_pane_left = "alt+h"
-resize_pane_down = "alt+j"
-resize_pane_up = "alt+k"
-resize_pane_right = "alt+l"
+resize_pane_left = ""
+resize_pane_down = ""
+resize_pane_up = ""
+resize_pane_right = ""
 
 # --- Split Panes ---
 # Di Herdr: split_vertical = garis vertikal (kiri/kanan), split_horizontal = garis horizontal (atas/bawah)
 split_vertical = "prefix+%"
 split_horizontal = "prefix+\""
 
-# --- Resurrect Save / Restore (jika pakai plugin ntindle/herdr-resurrect) ---
+[[keys.command]]
+key = "prefix+/"
+command = "/home/yucandy16/.local/bin/herdr pane split --direction down --ratio 0.6 --focus"
+
+[[keys.command]]
+key = "prefix+p"
+type = "plugin_action"
+command = "ray.plugin-manager.open"
+description = "open plugin manager"
+
+# --- Resurrect Save / Restore (manual snapshot agar tidak tertimpa autosave) ---
 # Pakai prefix+shift+s karena prefix+ctrl+s di-reserve buat ngirim literal Ctrl+s
 [[keys.command]]
 key = "prefix+shift+s"
-type = "plugin_action"
-command = "ntindle.herdr-resurrect.save"
-description = "resurrect: save"
+type = "shell"
+command = "/home/yucandy16/dotfiles/scripts/herdr-manual-save.sh"
+description = "resurrect: manual save"
 
 [[keys.command]]
 key = "prefix+ctrl+r"
-type = "plugin_action"
-command = "ntindle.herdr-resurrect.restore"
-description = "resurrect: restore"
+type = "shell"
+command = "/home/yucandy16/dotfiles/scripts/herdr-auto-restore.sh --now"
+description = "resurrect: manual restore"
+
 
 [[keys.command]]
 key = "ctrl+h"
@@ -82,7 +101,7 @@ tab_bar_position = "bottom"      # Setara status-position bottom
 pane_outer_borders = false       # Pembatas split ala tmux tanpa frame luar
 pane_gaps = false
 accent = "#2ed1ab"
-
+prompt_new_tab_name = false
 [ui.toast]
 delivery = "system"
 

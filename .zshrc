@@ -157,6 +157,17 @@ npm() { lazy_nvm; npm "$@"; }
 npx() { lazy_nvm; npx "$@"; }
 nvm() { lazy_nvm; nvm "$@"; }
 
+# HERDR STUFF
+if [[ -o interactive ]] && [[ -z "$HERDR_PANE_ID" ]] && [[ -z "$TMUX" ]] && command -v herdr >/dev/null 2>&1; then
+  parent_proc="$(ps -p $PPID -o comm=)"
+  if [[ "$parent_proc" != "nemo" && "$parent_proc" != "zed-editor" && "$parent_proc" != "zed" ]]; then
+    if herdr api snapshot >/dev/null 2>&1; then
+      herdr workspace focus 1 >/dev/null 2>&1
+    fi
+    herdr
+  fi
+fi
+
 ## TMUX STUFF
 #
 # In your ~/.bashrc / ~/.zshrc: INI YG WORK
@@ -226,16 +237,16 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="/home/yucandy16/.local/bin:$PATH"
 
 # Auto-restore herdr-resurrect programs when starting a fresh herdr server
-herdr() {
-  case "${1:-}" in
-    api|plugin|server|--help|-h|--version|-V)
-      command herdr "$@"
-      return $?
-      ;;
-  esac
-
-  if ! command herdr api snapshot >/dev/null 2>&1; then
-    ("$HOME/dotfiles/scripts/herdr-auto-restore.sh" &)
-  fi
-  command herdr "$@"
-}
+# herdr() 
+#   case "${1:-}" in
+#     api|plugin|server|--help|-h|--version|-V)
+#       command herdr "$@"
+#       return $?
+#       ;;
+#   esac
+#
+#   if ! command herdr api snapshot >/dev/null 2>&1; then
+#     ("$HOME/dotfiles/scripts/herdr-auto-restore.sh" &)
+#   fi
+#   command herdr "$@"
+# }

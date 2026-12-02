@@ -1,5 +1,5 @@
 # Variabel
-workspace_layout tabbed
+# workspace_layout tabbed
 set $mod Mod4
 include ~/.config/i3/window.conf
 include ~/.config/i3/binding.conf
@@ -44,7 +44,7 @@ tiling_drag modifier titlebar
 #-------------------------------------- Gaps
 # Inner gaps for all windows: space between two adjacent windows (or split containers).
 # gaps outer 8px 
-gaps inner 8px
+# gaps inner 8px
 
 font pango:Noto Sans Mono CJK JP 10
 # font pango:JetBrains Mono ExtraBold 10
@@ -78,7 +78,7 @@ exec --no-startup-id ~/scripts/start.sh &
 exec --no-startup-id parcellite &
 exec --no-startup-id flameshot &
 exec --no-startup-id caffeine &
-exec --no-startup-id syncthing &
+# exec --no-startup-id syncthing &
 exec --no-startup-id legionaura apply &
 # login buat timeshift dan teman teman
 exec --no-startup-id /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 &
@@ -86,7 +86,7 @@ exec --no-startup-id xapp-status-applet &
 # Start Fcitx japanese
 exec --no-startup-id fcitx5 -d &
 exec --no-startup-id i3-back &
-exec --no-startup-id systemctl --user start opentabletdriver  &
+# exec --no-startup-id systemctl --user start opentabletdriver  &
 
 # ---------------------------------------- Autotiling
 # exec_always --no-startup-id /home/yucandy16/i3-alternating-layout/alternating_layouts.py
