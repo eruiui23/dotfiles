@@ -16,14 +16,14 @@ kitty_graphics = true       # Aktifkan rendering gambar Kitty (buat Yazi, dll.)
 
 [keys]
 prefix = "ctrl+s"
-goto = "prefix+g"
+goto = "prefix+s"
 settings = "prefix+comma"
 navigate_workspace_up = "k"
 navigate_workspace_down = "j"
 navigate_pane_up = "up"
 navigate_pane_down = "down"
 copy_mode = "prefix+v"
-workspace_picker = "prefix+s"
+# workspace_picker = "prefix+s"
 # ... your other keybindings ...
 # --- Reload Config ---
 reload_config = "prefix+r"

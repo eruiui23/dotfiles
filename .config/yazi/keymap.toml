@@ -3,7 +3,6 @@
 # "$schema" = "https://yazi-rs.github.io/schemas/keymap.json"
 
 [mgr]
-
 keymap = [
 	{ on = "<Esc>", run = "escape",             desc = "Exit visual mode, clear selection, or cancel search" },
 	{ on = "<C-[>", run = "escape",             desc = "Exit visual mode, clear selection, or cancel search" },
@@ -372,11 +371,15 @@ keymap = [
 prepend_keymap = [
     { on = [ "T" ], run = "shell '$SHELL'", desc = "Open terminal shell in current directory" }
 ]
-
+[[mgr.prepend_keymap]]
+on   = "<Esc>"
+run  = "quit"
+desc = "Quit Yazi"
 # [[mgr.prepend_keymap]]
 # on   = [ "<C-d>" ]
 # run  = "shell -- ripdrag %s -x 2>/dev/null &"
 # desc = "Drag selected files to GUI apps"
+
 
 # [[mgr.prepend_keymap]]
 # on   = [ "<C-d>" ]
