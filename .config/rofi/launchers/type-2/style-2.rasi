@@ -19,6 +19,15 @@ configuration {
 @import                          "shared/colors.rasi"
 @import                          "shared/fonts.rasi"
 
+* {
+    background:                  #00000066;
+    background-alt:              #23232499;
+    foreground:                  #E8E8E8;
+    selected:                    #33333399;
+    active:                      #8ABEB7;
+    urgent:                      #A54242;
+}
+
 /*****----- Main Window -----*****/
 window {
     transparency:                "real";
@@ -35,7 +44,7 @@ window {
     border:                      0px solid;
     border-radius:               12px;
     border-color:                @selected;
-    background-color:            #131d1fc8;
+    background-color:            @background;
     cursor:                      "default";
 }
 
