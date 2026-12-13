@@ -158,25 +158,25 @@ npx() { lazy_nvm; npx "$@"; }
 nvm() { lazy_nvm; nvm "$@"; }
 
 # HERDR STUFF
-if [[ -o interactive ]] && [[ -z "$HERDR_PANE_ID" ]] && [[ -z "$TMUX" ]] && command -v herdr >/dev/null 2>&1; then
-  parent_proc="$(ps -p $PPID -o comm=)"
-  if [[ "$parent_proc" != "nemo" && "$parent_proc" != "zed-editor" && "$parent_proc" != "zed" ]]; then
-    if herdr api snapshot >/dev/null 2>&1; then
-      herdr workspace focus 1 >/dev/null 2>&1
-    fi
-    herdr
-  fi
-fi
+# if [[ -o interactive ]] && [[ -z "$HERDR_PANE_ID" ]] && [[ -z "$TMUX" ]] && command -v herdr >/dev/null 2>&1; then
+#   parent_proc="$(ps -p $PPID -o comm=)"
+#   if [[ "$parent_proc" != "nemo" && "$parent_proc" != "zed-editor" && "$parent_proc" != "zed" ]]; then
+#     if herdr api snapshot >/dev/null 2>&1; then
+#       herdr workspace focus 1 >/dev/null 2>&1
+#     fi
+#     herdr
+#   fi
+# fi
 
 ## TMUX STUFF
-#
+
 # In your ~/.bashrc / ~/.zshrc: INI YG WORK
 # Don't auto-launch tmux if running inside Nemo's embedded terminal
-# if [ -z "$TMUX" ] && [[ "$(ps -p $PPID -o comm=)" != "nemo" ]]; then
-#     # Your tmux launch command here
-#     # tmux new-session -A -s main
-#     tmux attach -t 0 || tmux new-session -s 0 
-# fi
+if [ -z "$TMUX" ] && [[ "$(ps -p $PPID -o comm=)" != "nemo" ]]; then
+    # Your tmux launch command here
+    # tmux new-session -A -s main
+    tmux attach -t 0 || tmux new-session -s 0 
+fi
 
 
 # # Automatically open or attach to tmux

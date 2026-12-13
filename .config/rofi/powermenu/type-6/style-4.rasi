@@ -31,14 +31,14 @@ USE_BUTTONS=YES
 /*****----- Main Window -----*****/
 window {
     transparency:                "real";
-    location:                    center;
-    anchor:                      center;
+    location:                    southwest;
+    anchor:                      southwest;
     fullscreen:                  false;
     width:                       360px;
     // width:                       360px;
     // height:                      500px;
-    x-offset:                    0px;
-    y-offset:                    0px;
+    x-offset:                    10px;
+    y-offset:                    -40px;
 
     padding:                     0px;
     border:                      0px solid;
@@ -62,7 +62,7 @@ imagebox {
     spacing:                     0px;
     padding:                     00px;
     background-color:            transparent;
-    background-image:            url("~/.config/rofi/images/hirayasumi2.jpg", height);
+    background-image:            url("~/.config/rofi/images/nekozane.jpg", height);
     children:                    [ "spacer", "inputbar", "message" ];
 }
 

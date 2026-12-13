@@ -1,5 +1,5 @@
 # Variabel
-# workspace_layout tabbed
+workspace_layout tabbed
 set $mod Mod4
 include ~/.config/i3/window.conf
 include ~/.config/i3/binding.conf

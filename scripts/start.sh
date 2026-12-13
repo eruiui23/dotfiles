@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# kitty tmux new-session \; run-shell ~/.tmux/plugins/tmux-resurrect/scripts/restore.sh &
-kitty herdr &
+kitty tmux new-session \; run-shell ~/.tmux/plugins/tmux-resurrect/scripts/restore.sh &
+# kitty herdr &
 ~/dotfiles/scripts/herdr-auto-restore.sh &
 
 sleep 3

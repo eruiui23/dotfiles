@@ -15,7 +15,7 @@ new_cwd = "follow"          # Inherit direktori pane aktif (setara -c "#{pane_cu
 kitty_graphics = true       # Aktifkan rendering gambar Kitty (buat Yazi, dll.)
 
 [keys]
-prefix = "ctrl+s"
+prefix = "ctrl+a"
 goto = "prefix+s"
 settings = "prefix+comma"
 navigate_workspace_up = "k"
@@ -101,14 +101,13 @@ tab_bar_position = "bottom"      # Setara status-position bottom
 pane_outer_borders = false       # Pembatas split ala tmux tanpa frame luar
 pane_gaps = false
 accent = "#2ed1ab"
-prompt_new_tab_name = false
+prompt_new_tab_name = true
 tab_bar_right_separator = " | "
 tab_bar_right = [
   { type = "zoom" },
   { type = "command", command = "nmcli -t -f active,ssid dev wifi | awk -F: '$1==\"yes\"{print $2}'", interval_seconds = 10, timeout_seconds = 2 },
   { type = "command", command = "TZ=Asia/Tokyo date +'TOK %H:%M'", interval_seconds = 30 },
   { type = "command", command = "TZ=Asia/Jakarta date +'JAK %H:%M'", interval_seconds = 30 },
-  { type = "hostname" },
 ]
 [ui.toast]
 delivery = "system"
@@ -117,4 +116,5 @@ delivery = "system"
 resume_agents_on_restore = true
 
 [experimental]
+kitty_graphics = true
 pane_history = false
